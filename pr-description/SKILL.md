@@ -98,4 +98,6 @@ Save the paste-ready draft as a file. When the user names a path, use it. Otherw
 
 To revise an existing PR, read its current body, for example with `gh pr view --json body`, keep what is accurate and anything the author added by hand, such as screenshots or checklists, and save the revision as a new draft. A requested rewrite of a named draft file edits that file in place.
 
+The description goes public only through the operator. The operator reviews the draft and approves it before it is posted or published. When the workflow has you create the PR yourself, present the draft for approval first and post it only once the operator has approved it.
+
 Reply with the draft path and a short digest of any material uncertainty, such as a decision whose reason the sources didn't support. For a visible UI change, remind the user to add a screenshot or recording. Never post, publish, commit, or change code as part of drafting.
