@@ -16,7 +16,8 @@ The diff, the commit history, and the CI run already describe the mechanics, so 
 
 - A file inventory or a commit-by-commit walkthrough.
 - A restatement of the diff.
-- Narration of CI results or the test suite, beyond what the Testing section needs.
+- A list of test commands with pass counts, or a narration of CI runs.
+- A reference to anything a reviewer can't open: internal work tracking, local issues, review or planning tools, or records the harness keeps. Name such a reference only when the user asks for it.
 
 The description answers five questions: what the PR does, why it was needed, which decisions shaped it and why, what was set aside or left out, and where the reviewer should apply their own judgment.
 
@@ -48,7 +49,7 @@ First size the description to the change. The budget counts the body and is a li
 
 | Change | Budget | Sections |
 | --- | --- | --- |
-| Small: roughly under 150 changed lines, or a mechanical refactor such as a rename or a move | about 150 words | Opening and Testing. Give the reason in the opening. If there is a call a reviewer should check, add it as one sentence or a short Decisions section. |
+| Small: roughly under 150 changed lines, or a mechanical refactor such as a rename or a move | about 150 words | Opening. Give the reason in the opening. If there is a call a reviewer should check, add it as one sentence or a short Decisions section. |
 | Medium | about 300 words | Opening, Testing, and each section below whose trigger applies |
 | Large or complicated: many modules, new behavior across packages, or a design a reviewer must evaluate | about 600 words | Every section below whose trigger applies, with room for more decisions and alternatives |
 
@@ -72,7 +73,7 @@ Use the sections in this order. Each section after the opening gets a `##` headi
 
 5. **Open questions**, when any remain: what is undecided, and what each direction would mean. A question the reviewer must answer before merging goes in the opening as a direct question. A deferred question links to its follow-up issue when one exists.
 
-6. **Testing**, always, unless the change can't affect behavior, such as a typo or a docs-only edit: only evidence that exists, attributed accurately, plus manual checks still needed. Don't run tests just to fill this section. Steps that must happen after merge are not testing; give them their own final line.
+6. **Testing**, only when it tells the reviewer something the diff and CI can't. When the PR adds or changes tests, say what the tests verify about the behavior, in a sentence or two, and what they deliberately leave uncovered. When the change needs verification CI can't run, name the checks you performed and the ones the reviewer should still do. Attribute evidence accurately. Leave the section out otherwise. Steps that must happen after merge are not testing; give them their own final line.
 
 7. **Release notes**, only when the repository keeps a changelog (such as `CHANGELOG.md` or `NEWS.md`), the change is visible to users on a public surface, and the PR doesn't already add its own entry: an entry the release process can copy into the changelog, written in the style of recent entries. Internal refactors, tests, and docs-only changes get none.
 
@@ -86,6 +87,7 @@ Prefer one concrete scenario walked through in order to a description of the gen
 
 - From the description alone, could a reviewer answer the five questions? If not, fix that first.
 - Delete each sentence the diff already says or that the reviewer wouldn't miss.
+- Remove every reference a reviewer can't open: internal trackers, local issues, review or planning tools, or records the harness keeps.
 - Count the body's words (`tail -n +2 <draft> | wc -w`) against the budget and cut in place until it fits. Don't leave it over budget and report the overage.
 
 ## Deliver
