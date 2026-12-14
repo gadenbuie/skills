@@ -55,37 +55,78 @@ First size the description to the change. The budget counts the body and is a li
 
 ## The sections
 
-Use the sections in this order. Each section after the opening gets a `##` heading with its name. Omit a section entirely when there is nothing to say in it; never keep a section to report "none".
+Use the sections in this order. Each section after the opening gets a `##` heading with its name in the description. Omit a section entirely when there is nothing to say in it; never keep a section to report "none". State each fact once. The common repeats are Scope restating the Opening, Decisions restating the Motivation, and a reason given again under Open questions.
 
-1. **Opening**, always, no heading, one or two short paragraphs. Start with one or two full sentences, each with a subject, that say what the PR does. For example: "This PR fixes a crash when a file is deleted while it is still being saved." or "Saved searches now survive a restart, instead of being lost when the app closes." A reader should be able to tell from the wording whether it is a fix, a refactor, or a new feature, and whether behavior changes. Don't use a label such as "Fix:", and don't start with a verb that has no subject. Keep code names out of the opening when the change can be described as behavior. Then, if the summary doesn't make the problem clear, describe it concretely in a sentence or two: what a user or developer saw, or couldn't do. When the PR serves a larger goal, such as a stack or a PR into a feature branch, name that goal in the opening. If the change breaks existing behavior or requires action from users or downstream code, say so in the opening, and give the migration under Scope. If a question must be answered before the PR can merge, ask it here directly. Start the opening with the issue references, one line per issue: `Fixes #N` or `Closes #N` when the PR resolves the issue, and `For #N` or `Related to #N` when it only relates to it, so that merging the PR doesn't close it.
+### Opening
 
-2. **Motivation**, when the opening can't carry the reason: what users or developers experienced, and which project goal or earlier decision this serves. Take only what this PR's reviewer needs.
+Always present, with no heading, in one or two short paragraphs.
 
-3. **Decisions**, whenever the change involved a choice a reviewer can't see from the diff; on medium and large changes there almost always is one. Give each decision its specific reason, and say who made it when that matters. Write the decisions as a paragraph or as bullets with a bold lead, without subheadings.
+- Begin with one or two full sentences, each with a subject, that say what the PR does. For example: "This PR fixes a crash when a file is deleted while it is still being saved." or "Saved searches now survive a restart, instead of being lost when the app closes." A reader should be able to tell from the wording whether it is a fix, a refactor, or a new feature, and whether behavior changes. Don't use a label such as "Fix:", and don't start with a verb that has no subject. Keep code names out when the change can be described as behavior.
+- If the summary doesn't make the problem clear, describe it concretely in a sentence or two: what a user or developer saw, or couldn't do.
+- When the PR serves a larger goal, such as a stack or a PR into a feature branch, name that goal.
+- If the change breaks existing behavior or requires action from users or downstream code, say so here, and give the migration under Scope.
+- If a question must be answered before the PR can merge, ask it here directly.
+- Start the opening with the issue references, one line per issue: `Fixes #N` or `Closes #N` when the PR resolves the issue, and `For #N` or `Related to #N` when it only relates to it, so that merging the PR doesn't close it.
 
-   - **Decided before the work.** The approach the plan, issue, or maintainers settled, with a link to where it was settled. The reviewer should know what not to argue again without new information.
-   - **Decided during the work.** Choices the work itself forced, especially where a reasonable implementer might have chosen differently. Name the choice, the alternative, and the reason. These are what the reviewer should think through themselves.
-   - **Set aside.** For either group, the alternative a reviewer would most likely raise and why it wasn't taken. A large change can list a few more, each with a bold name and one sentence.
+### Motivation
 
-   When a reason applies beyond this PR, state it as the general rule it is, so the reviewer can judge the rule and later work can follow it. Leave out a group that has nothing in it. Prefer the specific reason over the general one: "the cache is keyed by user rather than by session, because sessions are recreated at every login and a session key would have emptied the cache on each visit", not "improves performance".
+When the opening can't carry the reason: what users or developers experienced, and which project goal or earlier decision this serves. Take only what this PR's reviewer needs.
 
-4. **Scope**, when the PR makes several distinct changes the opening can't name, or deliberately leaves related work out: a short list of behavior and responsibility changes, each with a short bold lead and a sentence or two. Name new settings and changed defaults. Keep unrelated fixes visibly separate rather than inventing a common thread. Say what is not included when a reviewer would otherwise expect it. When part of the change touches security, persisted data, or a public interface, say which part, so the reviewer knows where to look hardest. Name documentation updated with the work, or documentation that will need updating. Where it helps the reviewer find the code, give the role and the path, for example "the panel owner (`src/panel/owner.ts`)". This is not a file inventory.
+### Decisions
 
-5. **Open questions**, when any remain: what is undecided, and what each direction would mean. A question the reviewer must answer before merging goes in the opening as a direct question. A deferred question links to its follow-up issue when one exists.
+Whenever the change involved a choice a reviewer can't see from the diff; on medium and large changes there almost always is one. Give each decision its specific reason, and say who made it when that matters. Write the decisions as a paragraph or as bullets with a bold lead, without subheadings.
 
-6. **Testing**, only when it tells the reviewer something the diff and CI can't. When the PR adds or changes tests, say what the tests verify about the behavior, in a sentence or two, and what they deliberately leave uncovered. When the change needs verification CI can't run, name the checks you performed and the ones the reviewer should still do. Attribute evidence accurately. Leave the section out otherwise. Steps that must happen after merge are not testing; give them their own final line.
+- **Decided before the work.** The approach the plan, issue, or maintainers settled, with a link to where it was settled. The reviewer should know what not to argue again without new information.
+- **Decided during the work.** Choices the work itself forced, especially where a reasonable implementer might have chosen differently. Name the choice, the alternative, and the reason. These are what the reviewer should think through themselves.
+- **Set aside.** For either group, the alternative a reviewer would most likely raise and why it wasn't taken. A large change can list a few more, each with a bold name and one sentence.
 
-7. **Release notes**, only when the repository keeps a changelog (such as `CHANGELOG.md` or `NEWS.md`), the change is visible to users on a public surface, and the PR doesn't already add its own entry: an entry the release process can copy into the changelog, written in the style of recent entries. Internal refactors, tests, and docs-only changes get none.
+When a reason applies beyond this PR, state it as the general rule it is, so the reviewer can judge the rule and later work can follow it. Leave out a group that has nothing in it. Prefer the specific reason over the general one: "the cache is keyed by user rather than by session, because sessions are recreated at every login and a session key would have emptied the cache on each visit", not "improves performance".
 
-State each fact once. The common repeats are Scope restating the Opening, Decisions restating the Motivation, and a reason given again under Open questions.
+### Scope
+
+When the PR makes several distinct changes the opening can't name, or deliberately leaves related work out: a short list of behavior and responsibility changes, each with a short bold lead and a sentence or two.
+
+- Name new settings and changed defaults.
+- Keep unrelated fixes visibly separate rather than inventing a common thread.
+- Say what is not included when a reviewer would otherwise expect it.
+- When part of the change touches security, persisted data, or a public interface, say which part, so the reviewer knows where to look hardest.
+- Name documentation updated with the work, or documentation that will need updating.
+- Where it helps the reviewer find the code, give the role and the path, for example "the panel owner (`src/panel/owner.ts`)". This is not a file inventory.
+
+### Open questions
+
+When any remain: what is undecided, and what each direction would mean. A question the reviewer must answer before merging goes in the opening as a direct question. A deferred question links to its follow-up issue when one exists.
+
+### Testing
+
+Only when it tells the reviewer something the diff and CI can't. Leave the section out otherwise.
+
+- When the PR adds or changes tests, say what the tests verify about the behavior, in a sentence or two, and what they deliberately leave uncovered.
+- When the change needs verification CI can't run, name the checks you performed and the ones the reviewer should still do. Attribute evidence accurately.
+- Steps that must happen after merge are not testing; give them their own final line.
+
+### Release notes
+
+Only when the repository keeps a changelog (such as `CHANGELOG.md` or `NEWS.md`), the change is visible to users on a public surface, and the PR doesn't already add its own entry: an entry the release process can copy into the changelog, written in the style of recent entries. Internal refactors, tests, and docs-only changes get none.
 
 ## Write it well
+
+Orient the reader before describing the change. A reviewer who hasn't followed the work can't judge a change to a mechanism they haven't been shown. Before the first sentence about what changed, say in plain terms what the system does here: what a user does, what happens in response, and which behavior the change protects or alters. Name the code that does it only after the behavior is clear, and give the path where it helps the reviewer find it. This applies to tests, refactors, and tooling too: say what the test or the code exists to guarantee before saying how it now does so.
+
+The Opening still comes first and says what the PR does. After it, give each paragraph one job, and put the paragraphs in the order a reader's questions arise:
+
+1. How the system behaves today, and the behavior at stake.
+2. What was wrong or missing, stated as a concrete consequence: what would go unnoticed, break, or be impossible. "The old test fabricated the completion frames itself, so it would still pass if production stopped sending them" says more than "the old coverage did not prove provenance".
+3. What the change does about it, and why that closes the gap.
+
+Don't lead with the new mechanism, and don't compress the three jobs into one dense paragraph. Define a term in the sentence that introduces it. If the description needs a word the reader hasn't met, such as "provenance" or "synthetic frame", replace it with what it means here, or explain it the first time it appears.
 
 Prefer one concrete scenario walked through in order to a description of the general case. Keep a term's name fixed once you introduce it. For prose, follow the harness's writing guidance, such as `better-writing` or `orient-me`, when it is available.
 
 ## Check before delivering
 
 - From the description alone, could a reviewer answer the five questions? If not, fix that first.
+- Read the first paragraph as someone who has never seen this code. Can they say what the system does and what behavior is at stake before the change is mentioned? If the first paragraph describes the new mechanism, rewrite it.
 - Delete each sentence the diff already says or that the reviewer wouldn't miss.
 - Remove every reference a reviewer can't open: internal trackers, local issues, review or planning tools, or records the harness keeps.
 - Count the body's words (`tail -n +2 <draft> | wc -w`) against the budget and cut in place until it fits. Don't leave it over budget and report the overage.
